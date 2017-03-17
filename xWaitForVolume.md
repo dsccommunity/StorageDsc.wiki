@@ -1,0 +1,60 @@
+**Parameters**
+
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **DriveLetter** | Key | String | Specifies the drive letter of the volume to wait for. | |
+| **RetryIntervalSec** | Write | Uint32 | Specifies the number of seconds to wait for the volume to become available. | |
+| **RetryCount** | Write | Uint32 | The number of times to loop the retry interval while waiting for the volume. | |
+
+# Description
+
+The resource is used to wait for a drive to be mounted and become available.
+
+**Examples**
+
+
+***Example 1***
+
+This configuration will mount a VHD file and wait for it to become available.
+
+````powershell
+configuration Example
+{
+    Import-DscResource -ModuleName xStorage
+    xMountImage MountVHD
+    {
+        ImagePath   = 'd:\Data\Disk1.vhd'
+        DriveLetter = 'V'
+    }
+
+    xWaitForVolume WaitForVHD
+    {
+        DriveLetter      = 'V'
+        RetryIntervalSec = 5
+        RetryCount       = 10
+    }
+}
+````
+
+***Example 2***
+
+This configuration will mount an ISO file as drive S:.
+
+````powershell
+configuration Example
+{
+    Import-DscResource -ModuleName xStorage
+    xMountImage ISO
+    {
+        ImagePath   = 'c:\Sources\SQL.iso'
+        DriveLetter = 'S'
+    }
+
+    xWaitForVolume WaitForISO
+    {
+        DriveLetter      = 'S'
+        RetryIntervalSec = 5
+        RetryCount       = 10
+    }
+}
+````
