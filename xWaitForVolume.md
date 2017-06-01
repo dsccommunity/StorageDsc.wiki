@@ -1,19 +1,18 @@
-**Parameters**
+## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **DriveLetter** | Key | String | Specifies the drive letter of the volume to wait for. | |
-| **RetryIntervalSec** | Write | Uint32 | Specifies the number of seconds to wait for the volume to become available. | |
-| **RetryCount** | Write | Uint32 | The number of times to loop the retry interval while waiting for the volume. | |
+| **DriveLetter** | Key | String | Specifies the drive letter of the volume to wait for. ||
+| **RetryIntervalSec** | Write | Uint32 | Specifies the number of seconds to wait for the volume to become available. ||
+| **RetryCount** | Write | Uint32 | The number of times to loop the retry interval while waiting for the volume. ||
 
-# Description
+## Description
 
 The resource is used to wait for a drive to be mounted and become available.
 
-**Examples**
+## Examples
 
-
-***Example 1***
+### Example 1
 
 This configuration will mount a VHD file and wait for it to become available.
 
@@ -36,7 +35,7 @@ configuration Example
 }
 ````
 
-***Example 2***
+### Example 2
 
 This configuration will mount an ISO file as drive S:.
 
@@ -58,3 +57,4 @@ configuration Example
     }
 }
 ````
+
