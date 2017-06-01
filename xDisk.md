@@ -1,26 +1,41 @@
-**Parameters**
+## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **DriveLetter** | Key | String | Specifies the identifier for which disk to modify. | |
-| **DiskNumber** | Required | Uint32 | Specifies the disk number for which disk to modify. | |
-| **Size** | Write | Uint64 | Specifies the size of new volume. | |
-| **FSLabel** | Write | String | Define volume label if required. | |
-| **AllocationUnitSize** | Write | uint32 | Specifies the allocation unit size to use when formatting the volume. | |
-| **FSFormat** | Write | String | Specifies the file system format of the new volume. | NTFS, ReFS|
+| **DriveLetter** | Key | String | Specifies the identifier for which disk to modify. ||
+| **DiskId** | Required | String | Specifies the disk identifier for the disk to modify. ||
+| **DiskIdType** | Write | String | Specifies the identifier type the DiskId contains. Defaults to Number. |Number, UniqueId|
+| **Size** | Write | Uint64 | Specifies the size of new volume. ||
+| **FSLabel** | Write | String | Define volume label if required. ||
+| **AllocationUnitSize** | Write | Uint32 | Specifies the allocation unit size to use when formatting the volume. ||
+| **FSFormat** | Write | String | Specifies the file system format of the new volume. |NTFS, ReFS|
 
-# Description
+## Description
 
-The resource is used to initialize, format and mount the partition as a drive letter.
+The resource is used to initialize, format and mount the partition/volume as a drive
+letter.
+The disk to add the partition/volume to is selected by specifying the _DiskId_ and
+optionally _DiskIdType_.
+The _DiskId_ value can be a _Disk Number_ or _Unique Id_.
 
-**Examples**
+**Important: The _Disk Number_ is not a reliable method of selecting a disk because
+it has been shown to change between reboots in some environments.
+It is recommended to use the _Unique Id_ if possible.**
 
+The _Disk Number_ or _Unique Id_ can be identified for a disk by using the PowerShell
+command:
 
-***Example 1***
+```powershell
+Get-Disk | Select-Object -Property FriendlyName,DiskNumber,UniqueId
+```
+
+## Examples
+
+### Example 1
 
 This configuration will wait for disk 2 to become available, and then make the disk available as
 two new formatted volumes, 'G' and 'J', with 'J' using all available space after 'G' has been
-created. It also creates a new ReFS formated volume on Disk 3 attached as drive letter 'S'.
+created. It also creates a new ReFS formated volume on disk 3 attached as drive letter 'S'.
 
 ````powershell
 Configuration Example
@@ -32,44 +47,55 @@ Configuration Example
     {
         xWaitforDisk Disk2
         {
-             DiskNumber = 2
+             DiskId = 2
              RetryIntervalSec = 60
              RetryCount = 60
         }
 
         xDisk GVolume
         {
-             DiskNumber = 2
+             DiskId = 2
              DriveLetter = 'G'
              Size = 10GB
+             DependsOn = '[xWaitForDisk]Disk2'
         }
 
         xDisk JVolume
         {
-             DiskNumber = 2
+             DiskId = 2
              DriveLetter = 'J'
              FSLabel = 'Data'
              DependsOn = '[xDisk]GVolume'
         }
 
-        xDisk DataVolume
+        xWaitforDisk Disk3
         {
-             DiskNumber = 3
+             DiskId = 3
+             RetryIntervalSec = 60
+             RetryCount = 60
+        }
+
+        xDisk SVolume
+        {
+             DiskId = 3
              DriveLetter = 'S'
              Size = 100GB
              FSFormat = 'ReFS'
              AllocationUnitSize = 64KB
+             DependsOn = '[xWaitForDisk]Disk3'
         }
     }
 }
 ````
 
-    ***Example 2***
+### Example 2
 
-        This configuration will wait for disk 2 to become available, and then make the disk available as
-        two new formatted volumes mounted to folders c:\SQLData and c:\SQLLog, with c:\SQLLog using all
-        available space after c:\SQLData has been created.
+This configuration will wait for disk 2 with Unique Id '5E1E50A401000000001517FFFF0AEB84' to become
+available, and then make the disk available as two new formatted volumes, 'G' and 'J', with 'J'
+using all available space after 'G' has been created. It also creates a new ReFS formated
+volume on disk 3 with Unique Id '5E1E50A4010000000029AB39450AC9A5' attached as drive letter 'S'.
 
+````powershell
 Configuration Example
 {
 
@@ -79,27 +105,49 @@ Configuration Example
     {
         xWaitforDisk Disk2
         {
-             DiskNumber = 2
+             DiskId = '5E1E50A401000000001517FFFF0AEB84' # Disk 2
+             DiskIdType = 'UniqueId'
              RetryIntervalSec = 60
              RetryCount = 60
         }
 
-        xDiskAccessPath DataVolume
+        xDisk GVolume
         {
-             DiskNumber = 2
-             AccessPath = 'c:\SQLData'
+             DiskId = '5E1E50A401000000001517FFFF0AEB84' # Disk 2
+             DiskIdType = 'UniqueId'
+             DriveLetter = 'G'
              Size = 10GB
-             FSLabel = 'SQLData1'
              DependsOn = '[xWaitForDisk]Disk2'
         }
 
-        xDiskAccessPath LogVolume
+        xDisk JVolume
         {
-             DiskNumber = 2
-             AccessPath = 'c:\SQLLog'
-             FSLabel = 'SQLLog1'
-             DependsOn = '[xDiskAccessPath]DataVolume'
+             DiskId = '5E1E50A401000000001517FFFF0AEB84' # Disk 2
+             DiskIdType = 'UniqueId'
+             DriveLetter = 'J'
+             FSLabel = 'Data'
+             DependsOn = '[xDisk]GVolume'
+        }
+
+        xWaitforDisk Disk3
+        {
+             DiskId = '5E1E50A4010000000029AB39450AC9A5' # Disk 3
+             DiskIdType = 'UniqueId'
+             RetryIntervalSec = 60
+             RetryCount = 60
+        }
+
+        xDisk SVolume
+        {
+             DiskId = '5E1E50A4010000000029AB39450AC9A5' # Disk 3
+             DiskIdType = 'UniqueId'
+             DriveLetter = 'S'
+             Size = 100GB
+             FSFormat = 'ReFS'
+             AllocationUnitSize = 64KB
+             DependsOn = '[xWaitForDisk]Disk3'
         }
     }
 }
 ````
+
