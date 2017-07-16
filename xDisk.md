@@ -1,3 +1,5 @@
+﻿# xDisk
+
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
@@ -5,10 +7,12 @@
 | **DriveLetter** | Key | String | Specifies the identifier for which disk to modify. ||
 | **DiskId** | Required | String | Specifies the disk identifier for the disk to modify. ||
 | **DiskIdType** | Write | String | Specifies the identifier type the DiskId contains. Defaults to Number. |Number, UniqueId|
-| **Size** | Write | Uint64 | Specifies the size of new volume. ||
+| **Size** | Write | Uint64 | Specifies the size of new volume. Leave empty to use the remaining free space. ||
 | **FSLabel** | Write | String | Define volume label if required. ||
 | **AllocationUnitSize** | Write | Uint32 | Specifies the allocation unit size to use when formatting the volume. ||
 | **FSFormat** | Write | String | Specifies the file system format of the new volume. |NTFS, ReFS|
+| **AllowDestructive** | Write | Boolean | Specifies if potentially destructive operations may occur. ||
+| **ClearDisk** | Write | Boolean | Specifies if the disks partition schema should be removed entirely, even if data and oem partitions are present. Only possible with AllowDestructive enabled. ||
 
 ## Description
 
