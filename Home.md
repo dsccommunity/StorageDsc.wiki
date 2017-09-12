@@ -17,12 +17,16 @@ and then unzip it to one of your PowerShell modules folders
 To install from the PowerShell gallery using PowerShellGet (in PowerShell 5.0)
 run the following command:
 
-    Find-Module -Name xStorage -Repository PSGallery | Install-Module
+```powershell
+Find-Module -Name xStorage -Repository PSGallery | Install-Module
+```
 
 To confirm installation, run the below command and ensure you see the xStorage
 DSC resources available:
 
-    Get-DscResource -Module xStorage
+```powershell
+Get-DscResource -Module xStorage
+```
 
 ## Included resources
 
