@@ -1,4 +1,4 @@
-﻿# xWaitForVolume
+﻿# WaitForVolume
 
 ## Parameters
 
@@ -21,14 +21,15 @@ This configuration will mount a VHD file and wait for it to become available.
 ````powershell
 configuration Example
 {
-    Import-DscResource -ModuleName xStorage
-    xMountImage MountVHD
+    Import-DscResource -ModuleName StorageDsc
+
+    MountImage MountVHD
     {
         ImagePath   = 'd:\Data\Disk1.vhd'
         DriveLetter = 'V'
     }
 
-    xWaitForVolume WaitForVHD
+    WaitForVolume WaitForVHD
     {
         DriveLetter      = 'V'
         RetryIntervalSec = 5
@@ -44,14 +45,15 @@ This configuration will mount an ISO file as drive S:.
 ````powershell
 configuration Example
 {
-    Import-DscResource -ModuleName xStorage
-    xMountImage ISO
+    Import-DscResource -ModuleName StorageDsc
+
+    MountImage ISO
     {
         ImagePath   = 'c:\Sources\SQL.iso'
         DriveLetter = 'S'
     }
 
-    xWaitForVolume WaitForISO
+    WaitForVolume WaitForISO
     {
         DriveLetter      = 'S'
         RetryIntervalSec = 5
