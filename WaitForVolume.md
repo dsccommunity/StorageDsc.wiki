@@ -1,4 +1,4 @@
-﻿# WaitForVolume
+# WaitForVolume
 
 ## Parameters
 
@@ -18,7 +18,7 @@ The resource is used to wait for a drive to be mounted and become available.
 
 This configuration will mount a VHD file and wait for it to become available.
 
-````powershell
+```powershell
 configuration Example
 {
     Import-DscResource -ModuleName StorageDsc
@@ -36,13 +36,13 @@ configuration Example
         RetryCount       = 10
     }
 }
-````
+```
 
 ### Example 2
 
 This configuration will mount an ISO file as drive S:.
 
-````powershell
+```powershell
 configuration Example
 {
     Import-DscResource -ModuleName StorageDsc
@@ -60,5 +60,5 @@ configuration Example
         RetryCount       = 10
     }
 }
-````
+```
 

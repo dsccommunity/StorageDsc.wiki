@@ -1,4 +1,4 @@
-﻿# OpticalDiskDriveLetter
+# OpticalDiskDriveLetter
 
 ## Parameters
 
@@ -52,7 +52,7 @@ Example:
 This configuration will set the drive letter of the first
 optical disk drive in the system to 'Z'.
 
-````powershell
+```powershell
 Configuration Example
 {
     Import-DSCResource -ModuleName StorageDsc
@@ -66,14 +66,14 @@ Configuration Example
         }
     }
 }
-````
+```
 
 ### Example 2
 
 This configuration will remove the drive letter of the first
 optical disk drive.
 
-````powershell
+```powershell
 Configuration Example
 {
     Import-DSCResource -ModuleName StorageDsc
@@ -88,7 +88,7 @@ Configuration Example
         }
     }
 }
-````
+```
 
 ### Example 3
 
@@ -98,7 +98,7 @@ drive letter of the second optical disk drive to 'Z'. It
 will remove the drive letter from the third optical disk
 drive in the system.
 
-````powershell
+```powershell
 Configuration Example
 {
     Import-DSCResource -ModuleName StorageDsc
@@ -125,5 +125,5 @@ Configuration Example
         }
     }
 }
-````
+```
 

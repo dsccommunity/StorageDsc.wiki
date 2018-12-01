@@ -1,4 +1,4 @@
-﻿# WaitForDisk
+# WaitForDisk
 
 ## Parameters
 
@@ -8,6 +8,7 @@
 | **DiskIdType** | Write | String | Specifies the identifier type the DiskId contains. Defaults to Number. |Number, UniqueId, Guid|
 | **RetryIntervalSec** | Write | Uint32 | Specifies the number of seconds to wait for the disk to become available. ||
 | **RetryCount** | Write | Uint32 | The number of times to loop the retry interval while waiting for the disk. ||
+| **IsAvailable** | Read | Boolean | Will indicate whether Disk is available. ||
 
 ## Description
 
@@ -39,7 +40,7 @@ This configuration will wait for disk 2 to become available, and then make the d
 two new formatted volumes, 'G' and 'J', with 'J' using all available space after 'G' has been
 created. It also creates a new ReFS formated volume on Disk 3 attached as drive letter 'S'.
 
-````powershell
+```powershell
 Configuration Example
 {
     Import-DSCResource -ModuleName StorageDsc
@@ -78,7 +79,7 @@ Configuration Example
         }
     }
 }
-````
+```
 
 ### Example 2
 
@@ -86,7 +87,7 @@ This configuration will wait for disk 2 to become available, and then make the d
 two new formatted volumes mounted to folders c:\SQLData and c:\SQLLog, with c:\SQLLog using all
 available space after c:\SQLData has been created.
 
-````powershell
+```powershell
 Configuration Example
 {
     Import-DSCResource -ModuleName StorageDsc
@@ -118,7 +119,7 @@ Configuration Example
         }
     }
 }
-````
+```
 
 ### Example 3
 
@@ -126,7 +127,7 @@ This configuration will wait for disk 2 to become available, and then make the d
 two new formatted volumes mounted to folders c:\SQLData and c:\SQLLog, with c:\SQLLog using all
 available space after c:\SQLData has been created.
 
-````powershell
+```powershell
 Configuration Example
 {
     Import-DSCResource -ModuleName StorageDsc
@@ -158,7 +159,7 @@ Configuration Example
         }
     }
 }
-````
+```
 
 ### Example 4
 
@@ -166,7 +167,7 @@ This configuration will wait for disk with Unique Id '5E1E50A401000000001517FFFF
 available, and then make the disk available as two new formatted volumes mounted to folders
 c:\SQLData and c:\SQLLog, with c:\SQLLog using all available space after c:\SQLData has been created.
 
-````powershell
+```powershell
 Configuration Example
 {
     Import-DSCResource -ModuleName StorageDsc
@@ -201,5 +202,5 @@ Configuration Example
         }
     }
 }
-````
+```
 

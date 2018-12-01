@@ -1,4 +1,4 @@
-﻿# Disk
+# Disk
 
 ## Parameters
 
@@ -7,12 +7,13 @@
 | **DriveLetter** | Key | String | Specifies the identifier for which disk to modify. ||
 | **DiskId** | Required | String | Specifies the disk identifier for the disk to modify. ||
 | **DiskIdType** | Write | String | Specifies the identifier type the DiskId contains. Defaults to Number. |Number, UniqueId, Guid|
+| **PartitionStyle** | Write | String | Specifies the partition style of the disk. Defaults to GPT. |MBR, GPT|
 | **Size** | Write | Uint64 | Specifies the size of new volume. Leave empty to use the remaining free space. ||
 | **FSLabel** | Write | String | Define volume label if required. ||
 | **AllocationUnitSize** | Write | Uint32 | Specifies the allocation unit size to use when formatting the volume. ||
 | **FSFormat** | Write | String | Specifies the file system format of the new volume. |NTFS, ReFS|
 | **AllowDestructive** | Write | Boolean | Specifies if potentially destructive operations may occur. ||
-| **ClearDisk** | Write | Boolean | Specifies if the disks partition schema should be removed entirely, even if data and oem partitions are present. Only possible with AllowDestructive enabled. ||
+| **ClearDisk** | Write | Boolean | Specifies if the disks partition schema should be removed entirely, even if data and OEM partitions are present. Only possible with AllowDestructive enabled. ||
 
 ## Description
 
@@ -33,9 +34,29 @@ PowerShell command:
 Get-Disk | Select-Object -Property FriendlyName,DiskNumber,UniqueId,Guid
 ```
 
-Note: The _Guid_ for a disk is only assigned once the partition table for the disk
-has been created (e.g. the disk has been initialized). Therefore to use this method
-of disk selection the disk must have been initialized by some other method.
+Note: The _Guid_ identifier method of specifying disks is only supported as an
+identifier for disks with `GPT` partition table format. If the disk is `RAW`
+(e.g. the disk has been initialized) then the _Guid_ identifier method can not
+be used. This is because the _Guid_ for a disk is only assigned once the partition
+table for the disk has been created.
+
+## Known Issues
+
+The 'defragsvc' service ('Optimize Drives') may cause the following errors when
+enabled with this resource. The following error may occur when testing the state
+of the resource:
+
+```text
+PartitionSupportedSize
++ CategoryInfo : NotSpecified: (StorageWMI:) [], CimException
++ FullyQualifiedErrorId : StorageWMI 4,Get-PartitionSupportedSize
++ PSComputerName : localhost
+```
+
+The 'defragsvc' service should be stopped and set to manual start up to prevent
+this error. Use the `Service` resource in either the 'xPSDesiredStateConfgiuration'
+or 'PSDSCResources' resource module to set the 'defragsvc' service is always
+stopped and set to manual start up.
 
 ## Examples
 
@@ -45,7 +66,7 @@ This configuration will wait for disk 2 to become available, and then make the d
 two new formatted volumes, 'G' and 'J', with 'J' using all available space after 'G' has been
 created. It also creates a new ReFS formated volume on disk 3 attached as drive letter 'S'.
 
-````powershell
+```powershell
 Configuration Example
 {
     Import-DSCResource -ModuleName StorageDsc
@@ -93,7 +114,7 @@ Configuration Example
         }
     }
 }
-````
+```
 
 ### Example 2
 
@@ -102,7 +123,7 @@ available, and then make the disk available as two new formatted volumes, 'G' an
 using all available space after 'G' has been created. It also creates a new ReFS formated
 volume on disk 3 with Unique Id '5E1E50A4010000000029AB39450AC9A5' attached as drive letter 'S'.
 
-````powershell
+```powershell
 Configuration Example
 {
     Import-DSCResource -ModuleName StorageDsc
@@ -155,5 +176,5 @@ Configuration Example
         }
     }
 }
-````
+```
 

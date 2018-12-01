@@ -1,4 +1,4 @@
-﻿# MountImage
+# MountImage
 
 ## Parameters
 
@@ -21,7 +21,7 @@ mounted as read-only (ISO, VHD, VHDx) or read/write (VHD, VHDx).
 
 This configuration will unmount an ISO file that is mounted in S:.
 
-````powershell
+```powershell
 configuration Example
 {
     Import-DscResource -ModuleName StorageDsc
@@ -33,13 +33,13 @@ configuration Example
         Ensure = 'Absent'
     }
 }
-````
+```
 
 ### Example 2
 
 This configuration will mount an ISO file as drive S:.
 
-````powershell
+```powershell
 configuration Example
 {
     Import-DscResource -ModuleName StorageDsc
@@ -57,13 +57,13 @@ configuration Example
         RetryCount       = 10
     }
 }
-````
+```
 
 ### Example 3
 
 This configuration will mount a VHD file and wait for it to become available.
 
-````powershell
+```powershell
 configuration Example
 {
     Import-DscResource -ModuleName StorageDsc
@@ -81,5 +81,5 @@ configuration Example
         RetryCount       = 10
     }
 }
-````
+```
 
