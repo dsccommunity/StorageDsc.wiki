@@ -1,10 +1,11 @@
-# DiskAccessPath
+﻿# DiskAccessPath
 
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **AccessPath** | Key | String | Specifies the access path folder to the assign the disk volume to. ||
+| **NoDefaultDriveLetter** | Write | Boolean | Specifies no automatic drive letter assignment to the partition: Defaults to True ||
 | **DiskId** | Required | String | Specifies the disk identifier for the disk to modify. ||
 | **DiskIdType** | Write | String | Specifies the identifier type the DiskId contains. Defaults to Number. |Number, UniqueId, Guid|
 | **Size** | Write | Uint64 | Specifies the size of new volume. ||
@@ -44,7 +45,7 @@ two new formatted volumes mounted to folders c:\SQLData and c:\SQLLog, with c:\S
 available space after c:\SQLData has been created.
 
 ```powershell
-Configuration Example
+Configuration DiskAccessPath_InitializeDataDiskWithAccessPath
 {
     Import-DSCResource -ModuleName StorageDsc
 
@@ -84,7 +85,7 @@ available, and then make the disk available as two new formatted volumes mounted
 c:\SQLData and c:\SQLLog, with c:\SQLLog using all available space after c:\SQLData has been created.
 
 ```powershell
-Configuration Example
+Configuration DiskAccessPath_InitializeDataDiskWithAccessPathUsingUniqueId
 {
     Import-DSCResource -ModuleName StorageDsc
 

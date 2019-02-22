@@ -1,4 +1,4 @@
-# Disk
+﻿# Disk
 
 ## Parameters
 
@@ -67,7 +67,7 @@ two new formatted volumes, 'G' and 'J', with 'J' using all available space after
 created. It also creates a new ReFS formated volume on disk 3 attached as drive letter 'S'.
 
 ```powershell
-Configuration Example
+Configuration Disk_InitializeDataDisk
 {
     Import-DSCResource -ModuleName StorageDsc
 
@@ -124,7 +124,7 @@ using all available space after 'G' has been created. It also creates a new ReFS
 volume on disk 3 with Unique Id '5E1E50A4010000000029AB39450AC9A5' attached as drive letter 'S'.
 
 ```powershell
-Configuration Example
+Configuration Disk_InitializeDataDiskUsingUniqueId
 {
     Import-DSCResource -ModuleName StorageDsc
 
