@@ -1,12 +1,12 @@
-﻿# WaitForVolume
+# WaitForVolume
 
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **DriveLetter** | Key | String | Specifies the drive letter of the volume to wait for. ||
-| **RetryIntervalSec** | Write | Uint32 | Specifies the number of seconds to wait for the volume to become available. ||
-| **RetryCount** | Write | Uint32 | The number of times to loop the retry interval while waiting for the volume. ||
+| **DriveLetter** | Key | String | Specifies the drive letter of the volume to wait for. | |
+| **RetryIntervalSec** | Write | UInt32 | Specifies the number of seconds to wait for the volume to become available. | |
+| **RetryCount** | Write | UInt32 | The number of times to loop the retry interval while waiting for the volume. | |
 
 ## Description
 

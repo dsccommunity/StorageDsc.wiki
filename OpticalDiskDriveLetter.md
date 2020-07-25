@@ -1,12 +1,12 @@
-﻿# OpticalDiskDriveLetter
+# OpticalDiskDriveLetter
 
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **DiskId** | Key | String | Specifies the optical disk number for the disk to assign the drive letter to. ||
-| **DriveLetter** | Required | String | Specifies the drive letter to assign to the optical disk. Can be a single letter, optionally followed by a colon. This value is ignored if Ensure is set to Absent. ||
-| **Ensure** | Write | String | Determines whether a drive letter should be assigned to the optical disk. Defaults to 'Present'. |Present, Absent|
+| **DiskId** | Key | String | Specifies the optical disk number for the disk to assign the drive letter to. | |
+| **DriveLetter** | Required | String | Specifies the drive letter to assign to the optical disk. Can be a single letter, optionally followed by a colon. This value is ignored if Ensure is set to Absent. | |
+| **Ensure** | Write | String | Determines whether a drive letter should be assigned to the optical disk. Defaults to 'Present'. | Present, Absent |
 
 ## Description
 
@@ -39,11 +39,14 @@ With the Device ID, we look for the length of the string after the final
 backslash (crude, but appears to work so far).
 
 Example:
-    # DeviceID for a virtual drive in a Hyper-V VM
-        SCSI\CDROM&VEN_MSFT&PROD_VIRTUAL_DVD-ROM\**000006**
 
-    # DeviceID for a mounted ISO   in a Hyper-V VM
-        SCSI\CDROM&VEN_MSFT&PROD_VIRTUAL_DVD-ROM\**2&1F4ADFFE&0&000002**
+```powershell
+# DeviceID for a virtual drive in a Hyper-V VM
+"SCSI\CDROM&VEN_MSFT&PROD_VIRTUAL_DVD-ROM\**000006**"
+
+# DeviceID for a mounted ISO in a Hyper-V VM
+"SCSI\CDROM&VEN_MSFT&PROD_VIRTUAL_DVD-ROM\**2&1F4ADFFE&0&000002**"
+```
 
 ## Examples
 

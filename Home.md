@@ -1,12 +1,14 @@
 # Welcome to the StorageDsc wiki
 
+<sup>*StorageDsc v5.0.1-preview0002*</sup>
+
 Here you will find all the information you need to make use of the StorageDsc
 DSC resources, including details of the resources that are available, current
 capabilities and known issues, and information to help plan a DSC based
 implementation of StorageDsc.
 
 Please leave comments, feature requests, and bug reports in then
-[issues section](../issues) for this module.
+[issues section](https://github.com/dsccommunity/StorageDsc/issues) for this module.
 
 ## Getting started
 
@@ -28,11 +30,6 @@ DSC resources available:
 Get-DscResource -Module StorageDsc
 ```
 
-## Included resources
+## Change Log
 
-- [Disk](Disk)
-- [DiskAccessPath](DiskAccessPath)
-- [MountImage](MountImage)
-- [OpticalDiskDriveLetter](OpticalDiskDriveLetter)
-- [WaitForDisk](WaitForDisk)
-- [WaitForVolume](WaitForVolume)
+A full list of changes in each version can be found in the [change log](https://github.com/dsccommunity/StorageDsc/blob/master/CHANGELOG.md).
