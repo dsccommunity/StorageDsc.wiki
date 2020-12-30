@@ -19,7 +19,8 @@ mounted as read-only (ISO, VHD, VHDx) or read/write (VHD, VHDx).
 
 ### Example 1
 
-This configuration will unmount an ISO file that is mounted in S:.
+This configuration will unmount the ISO file 'c:\Sources\SQL.iso'
+if mounted as a drive.
 
 ```powershell
 configuration MountImage_DismountISO
@@ -29,7 +30,6 @@ configuration MountImage_DismountISO
     MountImage ISO
     {
         ImagePath = 'c:\Sources\SQL.iso'
-        DriveLetter = 'S'
         Ensure = 'Absent'
     }
 }

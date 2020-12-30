@@ -1,6 +1,6 @@
 # Welcome to the StorageDsc wiki
 
-<sup>*StorageDsc v5.0.1*</sup>
+<sup>*StorageDsc v5.0.2-preview0001*</sup>
 
 Here you will find all the information you need to make use of the StorageDsc
 DSC resources, including details of the resources that are available, current
@@ -32,4 +32,4 @@ Get-DscResource -Module StorageDsc
 
 ## Change Log
 
-A full list of changes in each version can be found in the [change log](https://github.com/dsccommunity/StorageDsc/blob/master/CHANGELOG.md).
+A full list of changes in each version can be found in the [change log](https://github.com/dsccommunity/StorageDsc/blob/main/CHANGELOG.md).
