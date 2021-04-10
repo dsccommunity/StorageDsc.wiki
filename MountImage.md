@@ -6,9 +6,9 @@
 | --- | --- | --- | --- | --- |
 | **ImagePath** | Key | String | Specifies the path of the VHD or ISO file. | |
 | **DriveLetter** | Write | String | Specifies the drive letter to mount this VHD or ISO to. | |
-| **StorageType** | Write | String | Specifies the storage type of a file. If the StorageType parameter is not specified, then the storage type is determined by file extension. | ISO, VHD, VHDx, VHDSet |
-| **Access** | Write | String | Allows a VHD file to be mounted in read-only or read-write mode. ISO files are mounted in read-only mode regardless of what parameter value you provide. | ReadOnly, ReadWrite |
-| **Ensure** | Write | String | Determines whether the VHD or ISO should be mounted or not. | Present, Absent |
+| **StorageType** | Write | String | Specifies the storage type of a file. If the StorageType parameter is not specified, then the storage type is determined by file extension. | `ISO`, `VHD`, `VHDx`, `VHDSet` |
+| **Access** | Write | String | Allows a VHD file to be mounted in read-only or read-write mode. ISO files are mounted in read-only mode regardless of what parameter value you provide. | `ReadOnly`, `ReadWrite` |
+| **Ensure** | Write | String | Determines whether the VHD or ISO should be mounted or not. | `Present`, `Absent` |
 
 ## Description
 

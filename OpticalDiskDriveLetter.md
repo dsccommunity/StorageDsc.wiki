@@ -6,7 +6,7 @@
 | --- | --- | --- | --- | --- |
 | **DiskId** | Key | String | Specifies the optical disk number for the disk to assign the drive letter to. | |
 | **DriveLetter** | Required | String | Specifies the drive letter to assign to the optical disk. Can be a single letter, optionally followed by a colon. This value is ignored if Ensure is set to Absent. | |
-| **Ensure** | Write | String | Determines whether a drive letter should be assigned to the optical disk. Defaults to 'Present'. | Present, Absent |
+| **Ensure** | Write | String | Determines whether a drive letter should be assigned to the optical disk. Defaults to 'Present'. | `Present`, `Absent` |
 
 ## Description
 
