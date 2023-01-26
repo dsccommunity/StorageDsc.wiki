@@ -6,7 +6,7 @@
 | --- | --- | --- | --- | --- |
 | **DriveLetter** | Key | String | Specifies the identifier for which disk to modify. | |
 | **DiskId** | Required | String | Specifies the disk identifier for the disk to modify. | |
-| **DiskIdType** | Write | String | Specifies the identifier type the DiskId contains. Defaults to Number. | `Number`, `UniqueId`, `Guid`, `Location` |
+| **DiskIdType** | Write | String | Specifies the identifier type the DiskId contains. Defaults to Number. | `Number`, `UniqueId`, `Guid`, `Location`, `FriendlyName` |
 | **PartitionStyle** | Write | String | Specifies the partition style of the disk. Defaults to GPT. | `MBR`, `GPT` |
 | **Size** | Write | UInt64 | Specifies the size of new volume. Leave empty to use the remaining free space. | |
 | **FSLabel** | Write | String | Define volume label if required. | |
@@ -21,13 +21,13 @@ The resource is used to initialize, format and mount the partition/volume as a d
 letter.
 The disk to add the partition/volume to is selected by specifying the _DiskId_ and
 optionally _DiskIdType_.
-The _DiskId_ value can be a _Disk Number_, _Unique Id_,  _Guid_ or _Location_.
+The _DiskId_ value can be a _Disk Number_, _Unique Id_,  _Guid_, _Location_ or _FriendlyName_.
 
 **Important: The _Disk Number_ is not a reliable method of selecting a disk because
 it has been shown to change between reboots in some environments.
 It is recommended to use the _Unique Id_ if possible.**
 
-The _Disk Number_, _Unique Id_, _Guid_ and _Location_ can be identified for a
+The _Disk Number_, _Unique Id_, _Guid_, _Location_ and _FriendlyName_ can be identified for a
 disk by using the PowerShell command:
 
 ```powershell
