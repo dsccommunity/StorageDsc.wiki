@@ -1,6 +1,6 @@
 # Welcome to the StorageDsc wiki
 
-<sup>*StorageDsc v6.0.0-preview0002*</sup>
+<sup>*StorageDsc v6.0.0*</sup>
 
 Here you will find all the information you need to make use of the StorageDsc
 DSC resources, including details of the resources that are available, current
