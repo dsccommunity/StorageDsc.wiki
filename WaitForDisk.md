@@ -1,13 +1,11 @@
-# WaitForDisk
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **DiskId** | Key | String | Specifies the disk identifier for the disk to wait for. | |
 | **DiskIdType** | Write | String | Specifies the identifier type the DiskId contains. Defaults to Number. | `Number`, `UniqueId`, `Guid`, `Location`, `FriendlyName`, `SerialNumber` |
-| **RetryIntervalSec** | Write | UInt32 | Specifies the number of seconds to wait for the disk to become available. | |
 | **RetryCount** | Write | UInt32 | The number of times to loop the retry interval while waiting for the disk. | |
+| **RetryIntervalSec** | Write | UInt32 | Specifies the number of seconds to wait for the disk to become available. | |
 | **IsAvailable** | Read | Boolean | Will indicate whether Disk is available. | |
 
 ## Description
@@ -83,7 +81,7 @@ Configuration WaitForDisk_InitializeDataDisk
              DriveLetter = 'S'
              Size = 100GB
              FSFormat = 'ReFS'
-             AllocationUnitSize = 64KB
+             AllocationUnitSize = 65536
         }
     }
 }
@@ -171,4 +169,6 @@ Configuration WaitForDisk_InitializeDataDiskWithAccessPathUsingUniqueId
     }
 }
 ```
+
+
 

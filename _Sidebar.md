@@ -1,6 +1,6 @@
 ﻿[Home](Home)
 
-### General
+### Resources
 
 - [Disk](Disk)
 - [DiskAccessPath](DiskAccessPath)

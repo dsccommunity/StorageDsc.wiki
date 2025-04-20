@@ -1,17 +1,15 @@
-# DiskAccessPath
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **AccessPath** | Key | String | Specifies the access path folder to the assign the disk volume to. | |
-| **NoDefaultDriveLetter** | Write | Boolean | Specifies no automatic drive letter assignment to the partition: Defaults to True | |
 | **DiskId** | Required | String | Specifies the disk identifier for the disk to modify. | |
-| **DiskIdType** | Write | String | Specifies the identifier type the DiskId contains. Defaults to Number. | `Number`, `UniqueId`, `Guid`, `Location`, `FriendlyName`, `SerialNumber` |
-| **Size** | Write | UInt64 | Specifies the size of new volume. | |
-| **FSLabel** | Write | String | Define volume label if required. | |
 | **AllocationUnitSize** | Write | UInt32 | Specifies the allocation unit size to use when formatting the volume. | |
+| **DiskIdType** | Write | String | Specifies the identifier type the DiskId contains. Defaults to Number. | `Number`, `UniqueId`, `Guid`, `Location`, `FriendlyName`, `SerialNumber` |
 | **FSFormat** | Write | String | Specifies the file system format of the new volume. | `NTFS`, `ReFS` |
+| **FSLabel** | Write | String | Define volume label if required. | |
+| **NoDefaultDriveLetter** | Write | Boolean | Specifies no automatic drive letter assignment to the partition: Defaults to True | |
+| **Size** | Write | UInt64 | Specifies the size of new volume. | |
 
 ## Description
 
@@ -128,4 +126,6 @@ Configuration DiskAccessPath_InitializeDataDiskWithAccessPathUsingUniqueId
     }
 }
 ```
+
+
 

@@ -1,13 +1,11 @@
-# VirtualHardDisk
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **FilePath** | Key | String | Specifies the full path to the virtual hard disk file that will be created and attached. This must include the extension, and the extension must match the disk format. | |
+| **DiskFormat** | Write | String | Specifies the disk format the virtual hard disk should use or create if it does not exist and Ensure is present. Defaults to Vhdx. | `Vhd`, `Vhdx` |
 | **DiskSize** | Write | UInt64 | Specifies the size of virtual hard disk to create if it doesn't exist and Ensure is present. | |
 | **DiskType** | Write | String | Specifies the disk type of virtual hard disk to create if it doesn't exist and Ensure is present. | `Fixed`, `Dynamic` |
-| **DiskFormat** | Write | String | Specifies the disk format the virtual hard disk should use or create if it does not exist and Ensure is present. Defaults to Vhdx. | `Vhd`, `Vhdx` |
 | **Ensure** | Write | String | Determines whether the virtual hard disk should be created and attached or should be detached if it exists. | `Present`, `Absent` |
 | **Attached** | Read | Boolean | Returns whether or not the virtual hard disk is mounted to the system. | |
 | **DiskNumber** | Read | UInt32 | Returns the disk number of the virtual hard disk if it is mounted to the system. | |
@@ -169,4 +167,6 @@ Configuration VirtualHardDisk_CreateDynamicallyExpandingVirtualDisk
     }
 }
 ```
+
+
 
